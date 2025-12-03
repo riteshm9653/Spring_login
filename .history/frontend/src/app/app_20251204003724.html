@@ -1,0 +1,41 @@
+<div class="auth-container">
+  <div class="toggle-btns">
+    <button [class.active]="isLogin" (click)="switchToLogin()">Login</button>
+    <button [class.active]="!isLogin" (click)="switchToRegister()">Register</button>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div *ngIf="isLogin" class="form-box">
+    <h2>Login</h2>
+
+    <input type="text" [(ngModel)]="loginUsername" placeholder="Enter Username" />
+
+    <div class="captcha-box">
+      <img *ngIf="captchaImage" [src]="captchaImage" />
+      <button (click)="getCaptcha()">Get Captcha</button>
+    </div>
+
+    <input type="text" [(ngModel)]="captchaInput" placeholder="Enter Captcha" />
+    <button (click)="validateCaptcha()">Validate Captcha</button>
+
+    <input
+      *ngIf="passwordVisible"
+      type="password"
+      [(ngModel)]="loginPassword"
+      placeholder="Enter Password"
+    />
+
+    <button *ngIf="passwordVisible" (click)="login()">Login</button>
+  </div>
+
+  <!-- REGISTER FORM -->
+  <div *ngIf="!isLogin" class="form-box">
+    <h2>Register</h2>
+
+    <input type="text" [(ngModel)]="regUsername" placeholder="Enter Username" />
+    <input type="email" [(ngModel)]="regEmail" placeholder="Enter Email" />
+    <input type="password" [(ngModel)]="regPassword" placeholder="Enter Password" />
+
+    <button (click)="register()">Register</button>
+  </div>
+</div>

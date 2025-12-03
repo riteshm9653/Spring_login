@@ -1,0 +1,83 @@
+<div class="auth-container">
+  <div class="tab-buttons">
+    <button [class.active]="mode() === 'login'" (click)="switchMode('login')">Login</button>
+
+    <button [class.active]="mode() === 'register'" (click)="switchMode('register')">
+      Register
+    </button>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <form *ngIf="mode() === 'login'" (ngSubmit)="handleLogin()">
+    <h2>Login</h2>
+
+    <input
+      type="username"
+      placeholder="username"
+      [(ngModel)]="loginData.username"
+      name="loginname"
+      required
+    />
+
+    <div class="captcha-section">
+      <div class="captcha-container">
+        <img *ngIf="captchaImage" [src]="captchaImage" alt="Captcha Image" class="captcha-image" />
+        <button type="button" (click)="generateCaptcha()" class="btn-captcha">
+          {{ captchaImage ? 'Refresh Captcha' : 'Generate Captcha' }}
+        </button>
+      </div>
+
+      <input
+        type="text"
+        placeholder="Enter Captcha"
+        [(ngModel)]="captchaInput"
+        name="captchaInput"
+        [disabled]="!captchaImage"
+        required
+      />
+
+      <button
+        type="button"
+        (click)="validateCaptcha()"
+        [disabled]="!captchaImage || !captchaInput"
+        class="btn-validate"
+      >
+        Validate Captcha
+      </button>
+    </div>
+
+    <!-- Password Input (only show after captcha validation) -->
+    <input
+      *ngIf="isCaptchaValidated"
+      type="password"
+      placeholder="Password"
+      [(ngModel)]="loginData.password"
+      name="loginPassword"
+      required
+    />
+
+    <!-- Login Button (only show after captcha validation) -->
+    <button type="submit" *ngIf="isCaptchaValidated">Login</button>
+  </form>
+
+  <!-- REGISTER FORM -->
+  <form *ngIf="mode() === 'register'" (ngSubmit)="handleRegister()">
+    <h2>Register</h2>
+    <input type="text" placeholder="Name" [(ngModel)]="registerData.name" name="regName" required />
+    <input
+      type="username"
+      placeholder="username
+      [(ngModel)]="registerData.email"
+      name="regEmail"
+      required
+    />
+    <input
+      type="password"
+      placeholder="Password"
+      [(ngModel)]="registerData.password"
+      name="regPassword"
+      required
+    />
+    <button type="submit">Register</button>
+  </form>
+</div>

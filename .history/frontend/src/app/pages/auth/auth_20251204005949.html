@@ -1,0 +1,50 @@
+<div class="auth-container">
+  <div class="tab-buttons">
+    <button [class.active]="mode() === 'login'" (click)="switchMode('login')">Login</button>
+
+    <button [class.active]="mode() === 'register'" (click)="switchMode('register')">
+      Register
+    </button>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <form *ngIf="mode() === 'login'" (ngSubmit)="handleLogin()">
+    <h2>Login</h2>
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="loginData.email"
+      name="loginEmail"
+      required
+    />
+    <input
+      type="password"
+      placeholder="Password"
+      [(ngModel)]="loginData.password"
+      name="loginPassword"
+      required
+    />
+    <button type="submit">Login</button>
+  </form>
+
+  <!-- REGISTER FORM -->
+  <form *ngIf="mode() === 'register'" (ngSubmit)="handleRegister()">
+    <h2>Register</h2>
+    <input type="text" placeholder="Name" [(ngModel)]="registerData.name" name="regName" required />
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="registerData.email"
+      name="regEmail"
+      required
+    />
+    <input
+      type="password"
+      placeholder="Password"
+      [(ngModel)]="registerData.password"
+      name="regPassword"
+      required
+    />
+    <button type="submit">Register</button>
+  </form>
+</div>
